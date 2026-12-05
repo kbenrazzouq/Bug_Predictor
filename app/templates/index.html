@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bug Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>🐞 Bug Predictor</h1>
+      <p>Détectez les fichiers Python les plus à risque de contenir des bugs.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="code">Coller du code</button>
+        <button class="tab" data-tab="upload">Uploader des fichiers</button>
+        <button class="tab" data-tab="repo">Dépôt Git</button>
+      </nav>
+
+      <div class="panel" id="panel-code">
+        <label for="code">Code Python à analyser</label>
+        <textarea id="code" rows="12" placeholder="Collez ici le contenu d'un fichier .py"></textarea>
+        <button class="primary" id="btn-code">Analyser</button>
+      </div>
+
+      <div class="panel hidden" id="panel-upload">
+        <label for="files">Fichiers .py ou archive .zip</label>
+        <input type="file" id="files" multiple accept=".py,.zip">
+        <button class="primary" id="btn-upload">Analyser</button>
+      </div>
+
+      <div class="panel hidden" id="panel-repo">
+        <label for="repo-input">URL GitHub (https://github.com/utilisateur/depot) ou chemin local</label>
+        <input type="text" id="repo-input" placeholder="https://github.com/pallets/flask">
+        <button class="primary" id="btn-repo">Analyser l'historique Git</button>
+      </div>
+    </section>
+
+    <div id="status" class="status hidden" role="status"></div>
+
+    <section id="results-card" class="card hidden">
+      <h2>Résultats</h2>
+      <div id="summary" class="summary"></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Fichier</th><th>Risque</th><th>Probabilité</th><th>SLOC</th><th>Complexité max</th><th class="git-col hidden">Commits correctifs</th></tr></thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <p id="skipped" class="muted"></p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
