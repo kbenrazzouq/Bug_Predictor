@@ -16,8 +16,7 @@ bug-predictor/
 ├── utils/       preprocessing.py · metrics.py · code_metrics.py · git_miner.py
 ├── app/         api.py · interface_web.py · templates/ · static/
 ├── scripts/     build_git_dataset.py
-├── tests/       33 tests pytest
-├── docs/        SCRUM, UML (sources + PNG), architecture, design patterns, recette
+├── tests/       33 tests pytest     
 └── config.py · train.py · run.py · requirements.txt · Dockerfile
 ```
 Détail et correspondance avec l'architecture de référence : `docs/00_structure_du_projet.md`.
@@ -31,8 +30,6 @@ Détail et correspondance avec l'architecture de référence : `docs/00_structur
 | API de prédiction | `app/api.py` (Flask) |
 | Évaluation du modèle | `pipeline/evaluator.py`, `utils/metrics.py` → `reports/` |
 | Interface simple | `app/interface_web.py`, `app/templates/`, `app/static/` |
-| SCRUM, UML, patterns, architecture, recette | dossier `docs/` |
-
 ## Installation
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Windows : .venv\Scripts\activate
@@ -71,7 +68,3 @@ Exemple : `curl -X POST localhost:5000/api/predict -H "Content-Type: application
 3. **Modèles** comparés : régression logistique, Random Forest, Gradient Boosting, réseau de neurones (validation croisée 5 plis, GridSearch, seuil optimisé sur le F1). Ajouter un modèle = ajouter un fichier dans `core/` (pattern Strategy + Factory).
 4. **Évaluation** sur un jeu de test jamais vu : voir `reports/metrics.json` et les graphiques.
 
-## Limites (à mentionner dans le rapport)
-- Le label « commits correctifs » est une heuristique : un gros fichier très modifié a plus de chances d'être étiqueté buggé.
-- Le dataset fourni vient de 9 bibliothèques Python open source (≈ 1 100 fichiers) : le modèle généralise surtout à ce type de code.
-- Une probabilité élevée signale un **risque**, pas la présence certaine d'un bug.
